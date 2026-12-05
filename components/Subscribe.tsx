@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import posthog from "posthog-js";
 import styles from "./Subscribe.module.css";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -40,6 +41,7 @@ export default function Subscribe({ note }: { note?: ReactNode }) {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+      posthog.capture("subscription_confirmation_requested");
       setStatus("sent");
       setMessage("Almost done: check your inbox and tap the link to confirm.");
     } catch (err) {

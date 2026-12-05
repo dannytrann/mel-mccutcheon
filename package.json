@@ -10,6 +10,10 @@
     "setup:users": "tinacms-next-auth setup"
   },
   "dependencies": {
+    "@opentelemetry/api-logs": "^0.223.0",
+    "@opentelemetry/exporter-logs-otlp-http": "^0.302.0",
+    "@opentelemetry/resources": "^3.1.2",
+    "@opentelemetry/sdk-logs": "^3.1.2",
     "@tinacms/cli": "^2.5.6",
     "@tinacms/datalayer": "^2.0.29",
     "fs-extra": "^11.4.0",

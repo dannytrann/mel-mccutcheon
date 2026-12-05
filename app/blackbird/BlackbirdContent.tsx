@@ -4,6 +4,7 @@
 // Nav calls tinaField(), which isn't safe in a server-only module graph.
 
 import Image from "next/image";
+import posthog from "posthog-js";
 import type { HomepageData } from "@/lib/tina-types";
 import Nav from "@/components/Nav";
 import footerStyles from "@/components/Footer.module.css";
@@ -26,9 +27,27 @@ const INSTAGRAM = "https://www.instagram.com/productionsbyblackbird/";
 const EMAIL = "productionsbyblackbird@gmail.com";
 const PHONE = "(236) 508-2897";
 
-function Ext({ href, className, children }: { href: string; className?: string; children: React.ReactNode }) {
+function Ext({
+  href,
+  className,
+  children,
+  event,
+  showList,
+}: {
+  href: string;
+  className?: string;
+  children: React.ReactNode;
+  event?: "show_details_opened" | "show_tickets_opened";
+  showList?: "upcoming" | "past";
+}) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+      onClick={event ? () => posthog.capture(event, { show_list: showList }) : undefined}
+    >
       {children}
     </a>
   );
@@ -127,7 +146,7 @@ const PAST: Show[] = [
   { day: "22", month: "Nov", title: "Jazz Session No. 1: Late Fall, Smooth Call, The Mel McCutcheon Quartet", venue: "Rivercity Players, Campbell River", meta: "Saturday, November 22, 2025, the very first Blackbird show" },
 ];
 
-function ShowRow({ ev }: { ev: Show }) {
+function ShowRow({ ev, showList }: { ev: Show; showList: "upcoming" | "past" }) {
   return (
     <article className={sh.upcomingRow}>
       {ev.poster ? (
@@ -151,12 +170,12 @@ function ShowRow({ ev }: { ev: Show }) {
       </div>
       <div className={sh.actions}>
         {ev.details ? (
-          <Ext href={ev.details} className={sh.pill}>
+          <Ext href={ev.details} className={sh.pill} event="show_details_opened" showList={showList}>
             Details
           </Ext>
         ) : null}
         {ev.tickets ? (
-          <Ext href={ev.tickets} className={sh.pill}>
+          <Ext href={ev.tickets} className={sh.pill} event="show_tickets_opened" showList={showList}>
             Tickets
           </Ext>
         ) : null}
@@ -312,7 +331,7 @@ export default function BlackbirdContent({ data }: { data: HomepageData }) {
           <h3 className={sh.subheading}>Upcoming</h3>
           <div className={sh.upcomingList}>
             {UPCOMING.map((ev) => (
-              <ShowRow key={ev.title} ev={ev} />
+              <ShowRow key={ev.title} ev={ev} showList="upcoming" />
             ))}
           </div>
           <div className={follow.box}>
@@ -334,7 +353,7 @@ export default function BlackbirdContent({ data }: { data: HomepageData }) {
           <h3 className={sh.subheading}>Past Shows</h3>
           <div className={`${sh.upcomingList} ${sh.pastList}`}>
             {PAST.map((ev) => (
-              <ShowRow key={ev.title + ev.meta} ev={ev} />
+              <ShowRow key={ev.title + ev.meta} ev={ev} showList="past" />
             ))}
           </div>
         </div>

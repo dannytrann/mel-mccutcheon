@@ -1,3 +1,6 @@
+"use client";
+
+import posthog from "posthog-js";
 import { tinaField } from "tinacms/dist/react";
 import type { HomepageData } from "@/lib/tina-types";
 import styles from "./Contact.module.css";
@@ -16,6 +19,7 @@ export default function Contact({ data }: { data: HomepageData }) {
             href={`mailto:${contact?.email ?? ""}`}
             className={styles.email}
             data-tina-field={tinaField(contact, "email")}
+            onClick={() => posthog.capture("contact_email_started")}
           >
             {contact?.email}
           </a>

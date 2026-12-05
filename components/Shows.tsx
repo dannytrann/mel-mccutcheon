@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import posthog from "posthog-js";
 import { tinaField } from "tinacms/dist/react";
 import type { HomepageData } from "@/lib/tina-types";
 import styles from "./Shows.module.css";
@@ -11,7 +14,7 @@ type ShowItem =
 
 const hasLink = (href?: string | null): href is string => !!href && href !== "#";
 
-function ShowRow({ ev }: { ev: ShowItem }) {
+function ShowRow({ ev, showList }: { ev: ShowItem; showList: "upcoming" | "past" }) {
   return (
     <article className={styles.upcomingRow}>
       {ev.poster ? (
@@ -55,12 +58,24 @@ function ShowRow({ ev }: { ev: ShowItem }) {
       </div>
       <div className={styles.actions}>
         {hasLink(ev.detailsHref) ? (
-          <a href={ev.detailsHref} target="_blank" rel="noopener noreferrer" className={styles.pill}>
+          <a
+            href={ev.detailsHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.pill}
+            onClick={() => posthog.capture("show_details_opened", { show_list: showList })}
+          >
             Details
           </a>
         ) : null}
         {hasLink(ev.ticketsHref) ? (
-          <a href={ev.ticketsHref} target="_blank" rel="noopener noreferrer" className={styles.pill}>
+          <a
+            href={ev.ticketsHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.pill}
+            onClick={() => posthog.capture("show_tickets_opened", { show_list: showList })}
+          >
             Tickets
           </a>
         ) : null}
@@ -90,7 +105,7 @@ function ShowList({
       ) : null}
       <div className={`${styles.upcomingList} ${headingField === "pastHeading" ? styles.pastList : ""}`}>
         {list.map((ev, i) => (
-          <ShowRow key={i} ev={ev} />
+          <ShowRow key={i} ev={ev} showList={headingField === "upcomingHeading" ? "upcoming" : "past"} />
         ))}
       </div>
     </>
