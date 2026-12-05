@@ -1,3 +1,5 @@
+import { SeverityNumber } from "@opentelemetry/api-logs";
+import { posthogLogger } from "@/instrumentation";
 import { FROM, REPLY_TO, makeToken, normalizeEmail, resend } from "@/lib/subscribe";
 import { SITE_URL } from "@/lib/site";
 
@@ -54,8 +56,25 @@ export async function POST(request: Request) {
     text: `Confirm you'd like an email whenever Mel McCutcheon adds a new show:\n\n${link}\n\nIf you didn't ask for this, ignore this email.`,
   });
   if (error) {
+    posthogLogger?.emit({
+      body: "Newsletter confirmation email request completed",
+      severityNumber: SeverityNumber.ERROR,
+      attributes: {
+        workflow: "newsletter_subscription",
+        outcome: "email_delivery_failed",
+      },
+    });
     console.error("subscribe: confirmation email failed", error);
     return Response.json({ error: "Something went wrong. Please try again later." }, { status: 502 });
   }
+
+  posthogLogger?.emit({
+    body: "Newsletter confirmation email request completed",
+    severityNumber: SeverityNumber.INFO,
+    attributes: {
+      workflow: "newsletter_subscription",
+      outcome: "confirmation_email_sent",
+    },
+  });
   return Response.json({ ok: true });
 }
