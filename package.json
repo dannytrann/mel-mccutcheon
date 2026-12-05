@@ -16,6 +16,7 @@
     "next": "16.3.0",
     "next-auth": "^4.24.15",
     "next-tinacms-cloudinary": "^27.0.4",
+    "posthog-js": "^1.457.5",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "resend": "^6.39.0",

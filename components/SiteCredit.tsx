@@ -7,6 +7,8 @@ export default function SiteCredit() {
       <a href="https://www.dannyhaitran.ca" target="_blank" rel="noopener noreferrer">
         Danny Tran
       </a>
+      {" · "}
+      <a href="/privacy">Privacy</a>
     </div>
   );
 }
