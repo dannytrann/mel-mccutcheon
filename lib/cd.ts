@@ -20,7 +20,7 @@ export const CD = {
   musicians: "Mel McCutcheon (vocals), Doug Anderson (guitar), Brock Meades (bass), Beau Stocker (drums)",
 };
 
-export const PRICE_LABEL = "$30 each · 2 for $55 · 3 for $75 · $20 each after that";
+export const PRICE_LABEL = ["$30 each · 2 for $55 · 3 for $75", "4 or more: $20 each"];
 export const MAX_QTY = 10;
 
 // $30 each, 2 for $55, 3 for $75, then $20 for each CD after the third.

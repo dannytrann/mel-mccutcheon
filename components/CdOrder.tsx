@@ -106,7 +106,11 @@ export default function CdOrder({ data }: { data: HomepageData }) {
               </span>
             ))}
           </h2>
-          <p className={styles.price}>{PRICE_LABEL}</p>
+          <p className={styles.price}>
+            {PRICE_LABEL[0]}
+            <br />
+            {PRICE_LABEL[1]}
+          </p>
           <div className={styles.description} data-tina-field={tinaField(cd, "description")}>
             {(cd.description ?? "").split(/\n\s*\n/).map((para, i) => (
               <p key={i}>{para}</p>
