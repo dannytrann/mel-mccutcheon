@@ -82,7 +82,7 @@ export default function CdPopup({ data }: { data: HomepageData }) {
         </button>
         {cd?.image ? (
           <div className={styles.image}>
-            <Image src={cd.image} alt={`${CD.title} CD`} width={1394} height={1855} sizes="220px" />
+            <Image src={cd.image} alt={`${CD.title} CD`} width={1131} height={1600} sizes="220px" />
           </div>
         ) : null}
         <div className={styles.copy}>

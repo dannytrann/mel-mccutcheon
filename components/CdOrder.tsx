@@ -5,7 +5,7 @@ import { useState, type FormEvent } from "react";
 import posthog from "posthog-js";
 import { tinaField } from "tinacms/dist/react";
 import type { HomepageData } from "@/lib/tina-types";
-import { CD, MAX_QTY, PRICE_LABEL, priceFor, type Delivery } from "@/lib/cd";
+import { CD, MAX_QTY, PRICE_LABEL, priceFor, savingsFor, type Delivery } from "@/lib/cd";
 import CdSnippets from "./CdSnippets";
 import styles from "./CdOrder.module.css";
 
@@ -71,8 +71,8 @@ export default function CdOrder({ data }: { data: HomepageData }) {
               <Image
                 src={cd.image}
                 alt={`${CD.title} by ${CD.artist}: CD cover, disc and track list`}
-                width={1394}
-                height={1855}
+                width={1131}
+                height={1600}
                 sizes="(max-width: 900px) 100vw, 460px"
               />
             </a>
@@ -149,6 +149,7 @@ export default function CdOrder({ data }: { data: HomepageData }) {
                     {Array.from({ length: MAX_QTY }, (_, i) => i + 1).map((n) => (
                       <option key={n} value={n}>
                         {n} {n === 1 ? "CD" : "CDs"} · ${priceFor(n)}
+                        {savingsFor(n) > 0 ? ` (save $${savingsFor(n)})` : ""}
                       </option>
                     ))}
                   </select>
@@ -207,6 +208,7 @@ export default function CdOrder({ data }: { data: HomepageData }) {
                 <p className={styles.total}>
                   Total: <strong>${priceFor(qty)}</strong>
                   {delivery === "mail" ? " + shipping" : ""}
+                  {savingsFor(qty) > 0 ? <em className={styles.saving}>(You save ${savingsFor(qty)})</em> : null}
                   <span>No payment now. You&apos;ll receive an email to arrange this.</span>
                 </p>
                 <button type="submit" className={styles.button} disabled={status === "sending"}>

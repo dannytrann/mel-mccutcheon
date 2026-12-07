@@ -200,6 +200,13 @@
   font-size: 1.3rem;
 }
 
+.saving {
+  font-style: normal;
+  color: var(--color-brass-bright);
+  margin-left: 0.4rem;
+  font-size: 0.9rem;
+}
+
 .total span {
   display: block;
   font-size: 0.82rem;

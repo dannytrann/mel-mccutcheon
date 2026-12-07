@@ -29,4 +29,9 @@ export function priceFor(qty: number) {
   return 75 + (qty - 3) * 20;
 }
 
+// How much less than $30 apiece an order of `qty` CDs costs.
+export function savingsFor(qty: number) {
+  return qty * 30 - priceFor(qty);
+}
+
 export type Delivery = "pickup" | "mail";
