@@ -20,13 +20,13 @@ export const CD = {
   musicians: "Mel McCutcheon (vocals), Doug Anderson (guitar), Brock Meades (bass), Beau Stocker (drums)",
 };
 
-export const PRICE_LABEL = "$30 each · 2 for $55 · 3 for $75";
-export const MAX_QTY = 3;
+export const PRICE_LABEL = "$30 each · 2 for $55 · 3 for $75 · $20 each after that";
+export const MAX_QTY = 10;
 
-// $30 each, 2 for $55, 3 for $75 (orders are capped at MAX_QTY = 3).
+// $30 each, 2 for $55, 3 for $75, then $20 for each CD after the third.
 export function priceFor(qty: number) {
-  const rest = [0, 30, 55][qty % 3];
-  return Math.floor(qty / 3) * 75 + rest;
+  if (qty <= 3) return [0, 30, 55, 75][qty];
+  return 75 + (qty - 3) * 20;
 }
 
 export type Delivery = "pickup" | "mail";
