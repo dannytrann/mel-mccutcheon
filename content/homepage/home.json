@@ -17,6 +17,10 @@
       "href": "#ensembles"
     },
     {
+      "label": "Buy the CD",
+      "href": "#cd"
+    },
+    {
       "label": "Show Updates",
       "href": "#updates"
     },
@@ -96,6 +100,15 @@
         "description": "Vintage Velvet was a five-piece band built around Mel’s soulful, blues- and jazz-inspired vocals. Blending upbeat, well-loved classics with newer tunes, the band put its own vintage spin on familiar favourites, bringing warmth, soul, energy, and a little nostalgia to every performance."
       }
     ]
+  },
+  "cd": {
+    "show": true,
+    "eyebrow": "New CD",
+    "heading": "Between\nRoots",
+    "description": "Recorded live off the floor at Barnhouse Sound Productions in Qualicum Beach with Doug Anderson on guitar, Brock Meades on bass and Beau Stocker on drums. Ten jazz standards, from Bye Bye Blackbird to Don't Explain.\n\nThis holiday season, give the gift of music. Fill in the form and Mel will email you to arrange payment and pickup or delivery.",
+    "image": "/uploads/mel-cd-offer.jpg",
+    "popupHeading": "Give the gift of music",
+    "popupText": "Mel's new CD, Between Roots, is here. $30 each, 2 for $55, 3 for $75."
   },
   "shows": {
     "eyebrow": "Performances",

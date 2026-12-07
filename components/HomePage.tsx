@@ -3,6 +3,8 @@ import Nav from "./Nav";
 import Hero from "./Hero";
 import About from "./About";
 import Ensembles from "./Ensembles";
+import CdOrder from "./CdOrder";
+import CdPopup from "./CdPopup";
 import Shows from "./Shows";
 import Reviews from "./Reviews";
 import Gallery from "./Gallery";
@@ -19,6 +21,7 @@ export default function HomePage({ data }: { data: HomepageData }) {
       <Hero data={data} />
       <About data={data} />
       <Ensembles data={data} />
+      <CdOrder data={data} />
       <Shows data={data} />
       <Reviews data={data} />
       <Gallery data={data} />
@@ -26,6 +29,7 @@ export default function HomePage({ data }: { data: HomepageData }) {
       <Footer data={data} />
       <ScrollReveal />
       <Lightbox />
+      <CdPopup data={data} />
     </div>
   );
 }

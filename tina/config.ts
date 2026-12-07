@@ -180,6 +180,43 @@ export default defineConfig({
           },
           {
             type: "object",
+            name: "cd",
+            label: "CD (order form and pop-up)",
+            fields: [
+              {
+                type: "boolean",
+                name: "show",
+                label: "Show the CD section and pop-up",
+                description: "Turn off to hide the order form and the pop-up for new visitors.",
+              },
+              { type: "string", name: "eyebrow", label: "Eyebrow" },
+              {
+                type: "string",
+                name: "heading",
+                label: "Heading (use a line break for the second line)",
+              },
+              {
+                type: "string",
+                name: "description",
+                label: "Description",
+                ui: { component: "textarea" },
+              },
+              { type: "image", name: "image", label: "CD image / flyer" },
+              {
+                type: "string",
+                name: "popupHeading",
+                label: "Pop-up heading",
+              },
+              {
+                type: "string",
+                name: "popupText",
+                label: "Pop-up text",
+                ui: { component: "textarea" },
+              },
+            ],
+          },
+          {
+            type: "object",
             name: "shows",
             label: "Shows",
             fields: [
