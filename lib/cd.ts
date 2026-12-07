@@ -21,9 +21,9 @@ export const CD = {
 };
 
 export const PRICE_LABEL = "$30 each · 2 for $55 · 3 for $75";
-export const MAX_QTY = 10;
+export const MAX_QTY = 3;
 
-// $30 each, 2 for $55, 3 for $75; bigger orders are bundles of 3 plus the rest.
+// $30 each, 2 for $55, 3 for $75 (orders are capped at MAX_QTY = 3).
 export function priceFor(qty: number) {
   const rest = [0, 30, 55][qty % 3];
   return Math.floor(qty / 3) * 75 + rest;
