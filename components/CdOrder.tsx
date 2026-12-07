@@ -72,7 +72,7 @@ export default function CdOrder({ data }: { data: HomepageData }) {
                 src={cd.image}
                 alt={`${CD.title} by ${CD.artist}: CD cover, disc and track list`}
                 width={1131}
-                height={1600}
+                height={1483}
                 sizes="(max-width: 900px) 100vw, 460px"
               />
             </a>
