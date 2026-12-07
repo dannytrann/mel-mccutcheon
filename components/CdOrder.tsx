@@ -148,7 +148,7 @@ export default function CdOrder({ data }: { data: HomepageData }) {
                   >
                     {Array.from({ length: MAX_QTY }, (_, i) => i + 1).map((n) => (
                       <option key={n} value={n}>
-                        {n} {n === 1 ? "CD" : "CDs"} · ${priceFor(n)}
+                        {n} for ${priceFor(n)}
                         {savingsFor(n) > 0 ? ` (save $${savingsFor(n)})` : ""}
                       </option>
                     ))}
