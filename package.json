@@ -27,7 +27,8 @@
     "tinacms": "^3.12.1",
     "tinacms-authjs": "^24.0.3",
     "tinacms-gitprovider-github": "^4.1.16",
-    "upstash-redis-level": "^1.1.1"
+    "upstash-redis-level": "^1.1.1",
+    "wavesurfer.js": "^8.1.1"
   },
   "devDependencies": {
     "@types/node": "^20",

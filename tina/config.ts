@@ -15,6 +15,10 @@ const branch =
 // (see content/users/) rather than a shared password.
 const isLocal = process.env.TINA_PUBLIC_IS_LOCAL === "true";
 
+// Tina's default upload types plus audio, so MP3 clips can go in the CD's
+// "Listen" list.
+const MEDIA_ACCEPT = ["image/*", "video/*", "audio/*", "application/pdf"];
+
 export default defineConfig({
   contentApiUrlOverride: "/api/tina/gql",
   authProvider: isLocal ? new LocalAuthProvider() : new UsernamePasswordAuthJSProvider(),
@@ -35,12 +39,14 @@ export default defineConfig({
           publicFolder: "public",
           mediaRoot: "uploads",
         },
+        accept: MEDIA_ACCEPT,
       }
     : {
         loadCustomStore: async () => {
           const pack = await import("next-tinacms-cloudinary");
           return pack.TinaCloudCloudinaryMediaStore;
         },
+        accept: MEDIA_ACCEPT,
       },
 
   schema: {
@@ -202,6 +208,26 @@ export default defineConfig({
                 ui: { component: "textarea" },
               },
               { type: "image", name: "image", label: "CD image / flyer" },
+              {
+                type: "object",
+                name: "snippets",
+                label: "Listen (MP3 clips)",
+                description: "Short previews shown with a waveform player. The block stays hidden until a clip is added.",
+                list: true,
+                ui: {
+                  itemProps: (item) => ({ label: item?.title }),
+                  defaultItem: { title: "Track name" },
+                },
+                fields: [
+                  { type: "string", name: "title", label: "Track name" },
+                  {
+                    type: "image",
+                    name: "audio",
+                    label: "MP3 file",
+                    description: "Upload an .mp3 (a 30 to 60 second clip keeps it quick to load).",
+                  },
+                ],
+              },
               {
                 type: "string",
                 name: "popupHeading",

@@ -6,6 +6,7 @@ import posthog from "posthog-js";
 import { tinaField } from "tinacms/dist/react";
 import type { HomepageData } from "@/lib/tina-types";
 import { CD, MAX_QTY, PRICE_LABEL, priceFor, type Delivery } from "@/lib/cd";
+import CdSnippets from "./CdSnippets";
 import styles from "./CdOrder.module.css";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -70,8 +71,8 @@ export default function CdOrder({ data }: { data: HomepageData }) {
               <Image
                 src={cd.image}
                 alt={`${CD.title} by ${CD.artist}: CD cover, disc and track list`}
-                width={1414}
-                height={2000}
+                width={1394}
+                height={1855}
                 sizes="(max-width: 900px) 100vw, 460px"
               />
             </a>
@@ -98,6 +99,8 @@ export default function CdOrder({ data }: { data: HomepageData }) {
               <p key={i}>{para}</p>
             ))}
           </div>
+
+          <CdSnippets data={data} />
 
           <details className={styles.tracks}>
             <summary>Track list</summary>

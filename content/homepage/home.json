@@ -17,7 +17,7 @@
       "href": "#ensembles"
     },
     {
-      "label": "Buy the CD",
+      "label": "Listen",
       "href": "#cd"
     },
     {
@@ -106,7 +106,21 @@
     "eyebrow": "New CD",
     "heading": "Between\nRoots",
     "description": "Recorded live off the floor at Barnhouse Sound Productions in Qualicum Beach with Doug Anderson on guitar, Brock Meades on bass and Beau Stocker on drums. Ten jazz standards, from Bye Bye Blackbird to Don't Explain.\n\nThis holiday season, give the gift of music. Fill in the form and you'll receive an email to arrange payment and pickup or delivery.",
-    "image": "/uploads/mel-cd-offer.jpg",
+    "image": "/uploads/mel-offer-cd-2.jpeg",
+    "snippets": [
+      {
+        "title": "Bye Bye Blackbird",
+        "audio": "/uploads/between-roots-bye-bye-blackbird.mp3"
+      },
+      {
+        "title": "Blues for Mama",
+        "audio": "/uploads/between-roots-blues-for-mama.mp3"
+      },
+      {
+        "title": "Don't Explain",
+        "audio": "/uploads/between-roots-dont-explain.mp3"
+      }
+    ],
     "popupHeading": "Give the gift of music",
     "popupText": "Mel's new CD, Between Roots, is here. $30 each, 2 for $55, 3 for $75."
   },
