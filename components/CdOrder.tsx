@@ -47,7 +47,7 @@ export default function CdOrder({ data }: { data: HomepageData }) {
       posthog.capture("cd_order_submitted", { quantity: qty, delivery, total: priceFor(qty) });
       setStatus("sent");
       setMessage(
-        `Thank you! Your order for ${qty} ${qty === 1 ? "CD" : "CDs"} has been sent to Mel. She'll email you at ${form.get("email")} to arrange payment and ${delivery === "mail" ? "shipping" : "pickup"}.`,
+        `Thank you! Your order for ${qty} ${qty === 1 ? "CD" : "CDs"} has been sent. You'll receive an email at ${form.get("email")} to arrange payment and ${delivery === "mail" ? "shipping" : "pickup"}.`,
       );
     } catch (err) {
       setStatus("error");
@@ -204,7 +204,7 @@ export default function CdOrder({ data }: { data: HomepageData }) {
                 <p className={styles.total}>
                   Total: <strong>${priceFor(qty)}</strong>
                   {delivery === "mail" ? " + shipping" : ""}
-                  <span>No payment now. Mel will email you to arrange it.</span>
+                  <span>No payment now. You&apos;ll receive an email to arrange this.</span>
                 </p>
                 <button type="submit" className={styles.button} disabled={status === "sending"}>
                   {status === "sending" ? "Sending…" : "Send my order"}
