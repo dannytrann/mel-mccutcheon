@@ -130,30 +130,6 @@
     "upcomingHeading": "Upcoming",
     "upcoming": [
       {
-        "day": "06",
-        "month": "Dec",
-        "title": "The Sharp Seven: Holiday Show & New Album Premiere",
-        "venue": "Fanny Bay Hall",
-        "detail": "7793 Island Hwy S, Fanny Bay",
-        "time": "Sunday, 2:00 PM",
-        "price": "$35 cash advance · $38 online or at the door",
-        "poster": "/uploads/event-2026-12-06-sharp-seven-fanny-bay.jpg",
-        "detailsHref": "https://www.instagram.com/melmccutcheonmusic/p/DfSA0usuHYP/",
-        "ticketsHref": "https://fannybayhall.tickit.ca"
-      },
-      {
-        "day": "10",
-        "month": "Dec",
-        "title": "Jazz Night: Swingin' Christmas",
-        "venue": "The Mex Pub & Grill",
-        "detail": "1001 Ryan Rd, Courtenay",
-        "time": "Thursday, 6–8 PM",
-        "price": "Suggested donation $5–$20",
-        "poster": "/uploads/event-2026-12-10-swingin-christmas-the-mex.jpg",
-        "detailsHref": "https://www.facebook.com/events/1065221926539062/",
-        "ticketsHref": ""
-      },
-      {
         "day": "31",
         "month": "Dec",
         "title": "New York New Year's Eve: Mel McCutcheon Jazz Quartet",
@@ -164,10 +140,58 @@
         "poster": "/uploads/event-2026-12-31-new-years-crown-isle.jpg",
         "detailsHref": "https://www.instagram.com/melmccutcheonmusic/p/Dfterq_OTRs/",
         "ticketsHref": "https://crownisle.com"
+      },
+      {
+        "day": "08",
+        "month": "Jan",
+        "title": "Live Jazz: Mel McCutcheon Quartet",
+        "venue": "The Thatch Waterfront Pub",
+        "detail": "4305 Shingle Spit Rd, Hornby Island",
+        "time": "Friday, 6–8 PM",
+        "price": "",
+        "poster": "/uploads/event-2027-01-08-jazz-quartet-the-thatch.jpg",
+        "detailsHref": "",
+        "ticketsHref": ""
+      },
+      {
+        "day": "13",
+        "month": "Feb",
+        "title": "Valentine's Weekend: Mel McCutcheon Quartet",
+        "venue": "Match Eatery & Public House",
+        "detail": "111 St Anns Rd, Campbell River",
+        "time": "Saturday, 6–8 PM · with Beau Stocker, Doug Anderson & Drake Shoemaker",
+        "price": "Free",
+        "poster": "/uploads/event-2027-02-13-jazz-quartet-match-eatery.jpg",
+        "detailsHref": "https://www.instagram.com/melmccutcheonmusic/p/Dg-f8fPRfp3/",
+        "ticketsHref": ""
       }
     ],
     "pastHeading": "Past Shows",
     "past": [
+      {
+        "day": "10",
+        "month": "Dec",
+        "title": "Jazz Night: Swingin' Christmas",
+        "venue": "The Mex Pub & Grill",
+        "detail": "1001 Ryan Rd, Courtenay",
+        "time": "Thursday, 6–8 PM",
+        "price": "",
+        "poster": "/uploads/event-2026-12-10-swingin-christmas-the-mex.jpg",
+        "detailsHref": "https://www.facebook.com/events/1065221926539062/",
+        "ticketsHref": ""
+      },
+      {
+        "day": "06",
+        "month": "Dec",
+        "title": "The Sharp Seven: Holiday Show & New Album Premiere",
+        "venue": "Fanny Bay Hall",
+        "detail": "7793 Island Hwy S, Fanny Bay",
+        "time": "Sunday, 2:00 PM",
+        "price": "",
+        "poster": "/uploads/event-2026-12-06-sharp-seven-fanny-bay.jpg",
+        "detailsHref": "https://www.instagram.com/melmccutcheonmusic/p/DfSA0usuHYP/",
+        "ticketsHref": ""
+      },
       {
         "day": "12",
         "month": "Nov",

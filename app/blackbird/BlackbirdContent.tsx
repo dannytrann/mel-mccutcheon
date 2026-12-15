@@ -99,22 +99,13 @@ type Show = {
 
 const UPCOMING: Show[] = [
   {
-    day: "26",
-    month: "Nov",
+    day: "17",
+    month: "Dec",
     title: "Jazz Jam",
     venue: MEX,
-    meta: "Thursday, November 26, 6 to 8 pm · Suggested donation $5 to $20",
-    details: fbEvent("1490374866267275"),
-    poster: "/blackbird/jazz-jam-2026-11-26-poster.jpg",
-  },
-  {
-    day: "10",
-    month: "Dec",
-    title: "Jazz Night: Swingin’ Christmas",
-    venue: MEX,
-    meta: "Thursday, December 10, 6 to 8 pm · Suggested donation $5 to $20",
-    details: fbEvent("1065221926539062"),
-    poster: "/blackbird/swingin-christmas-2026-12-10-poster.jpg",
+    meta: "Thursday, December 17, 6 to 8 pm · Host band: Kaylin Lagos, Kenton Willem and Ronin Hutton · Suggested donation $5 to $20",
+    details: fbEvent("1873481761247036"),
+    poster: "/blackbird/jazz-jam-2026-12-17-poster.jpg",
   },
   {
     day: "20",
@@ -131,6 +122,8 @@ const UPCOMING: Show[] = [
 const P = "/blackbird/shows/";
 
 const PAST: Show[] = [
+  { day: "10", month: "Dec", title: "Jazz Night: Swingin’ Christmas", venue: MEX, meta: "Thursday, December 10, 2026", details: fbEvent("1065221926539062"), poster: "/blackbird/swingin-christmas-2026-12-10-poster.jpg" },
+  { day: "26", month: "Nov", title: "Jazz Jam", venue: MEX, meta: "Thursday, November 26, 2026", details: fbEvent("1490374866267275"), poster: "/blackbird/jazz-jam-2026-11-26-poster.jpg" },
   { day: "15", month: "Nov", title: "Matinee with The MAKH Quartet and Katie Campbell", venue: KNOTS, meta: "Sunday, November 15, 2026", details: fbEvent("28325456410467145"), poster: `${P}2026-11-15-makh-quartet.jpg` },
   { day: "12", month: "Nov", title: "Jazz Night with The Sharp Seven", venue: MEX, meta: "Thursday, November 12, 2026", details: fbEvent("1714855223770243"), poster: `${P}2026-11-12-sharp-seven.jpg` },
   { day: "22", month: "Oct", title: "Jazz Jam", venue: MEX, meta: "Thursday, October 22, 2026", details: fbEvent("1106365731975151"), poster: `${P}2026-10-22-jazz-jam.jpg` },

@@ -69,22 +69,15 @@ const blackbirdJsonLd = {
     },
     event(
       "Jazz Jam",
-      "2026-11-26T18:00:00-08:00",
-      "2026-11-26T20:00:00-08:00",
+      "2026-12-17T18:00:00-07:00",
+      "2026-12-17T20:00:00-07:00",
       MEX,
-      "https://www.facebook.com/events/1490374866267275/",
-    ),
-    event(
-      "Jazz Night, Swingin’ Christmas",
-      "2026-12-10T18:00:00-08:00",
-      "2026-12-10T20:00:00-08:00",
-      MEX,
-      "https://www.facebook.com/events/1065221926539062/",
+      "https://www.facebook.com/events/1873481761247036/",
     ),
     event(
       "The Sarah Stevenson Trio, Christmas Matinee",
-      "2026-12-20T13:30:00-08:00",
-      "2026-12-20T15:30:00-08:00",
+      "2026-12-20T13:30:00-07:00",
+      "2026-12-20T15:30:00-07:00",
       place("40 Knots Winery", "2400 Anderton Road", "Comox"),
       "https://www.facebook.com/events/1733905401011973/",
       {
