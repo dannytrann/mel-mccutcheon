@@ -1,0 +1,71 @@
+# The daily show check pushes proposed changes to claude/show-updates. This
+# emails the owner a preview with a link to approve (merge) or decline (close).
+# Nothing goes live until the pull request is merged.
+name: Preview show updates
+
+on:
+  push:
+    branches: [claude/show-updates]
+  pull_request:
+    types: [closed]
+
+concurrency:
+  group: preview-show-updates
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: github.event_name == 'push' && !github.event.deleted
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      # Run main's copy of the script, never the branch's.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Open a pull request and email the preview
+        run: |
+          git fetch -q origin claude/show-updates
+          if git diff --quiet origin/main...origin/claude/show-updates; then echo "No changes."; exit 0; fi
+          url=$(gh pr list --head claude/show-updates --base main --state open --json url -q '.[0].url')
+          if [ -z "$url" ]; then
+            url=$(gh pr create --head claude/show-updates --base main --title "Show updates" \
+              --body "Found by the daily show check. Merge to publish, close to decline.") \
+              || url="https://github.com/$GITHUB_REPOSITORY/compare/main...claude/show-updates?expand=1"
+          fi
+          REVIEW_URL="$url" node scripts/preview-show-updates.mjs origin/main origin/claude/show-updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+          RESEND_FROM: ${{ vars.RESEND_FROM }}
+
+  # Clear the branch once it's decided. Declined changes are kept on
+  # declined/show-updates-* so the daily check doesn't propose them again.
+  cleanup:
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.ref == 'claude/show-updates' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Archive if declined, then delete the branch
+        run: |
+          if [ "$MERGED" != "true" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/heads/declined/show-updates-$NUMBER" -f sha="$SHA"
+          fi
+          gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/claude/show-updates" || true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MERGED: ${{ github.event.pull_request.merged }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}

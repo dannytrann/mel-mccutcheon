@@ -1,0 +1,158 @@
+{
+  "upcoming": [
+    {
+      "day": "17",
+      "month": "Dec",
+      "title": "Jazz Jam",
+      "venue": "The Mex Pub, Courtenay",
+      "meta": "Thursday, December 17, 6 to 8 pm · Host band: Kaylin Lagos, Kenton Willem and Ronin Hutton · Suggested donation $5 to $20",
+      "details": "https://www.facebook.com/events/1873481761247036/",
+      "poster": "/blackbird/jazz-jam-2026-12-17-poster.jpg",
+      "start": "2026-12-17T18:00:00-07:00",
+      "end": "2026-12-17T20:00:00-07:00"
+    },
+    {
+      "day": "20",
+      "month": "Dec",
+      "title": "The Sarah Stevenson Trio, Christmas Matinee",
+      "venue": "40 Knots Winery, Comox",
+      "meta": "Sunday, December 20, 1:30 pm, doors 12:30 pm",
+      "details": "https://www.facebook.com/events/1733905401011973/",
+      "tickets": "https://admitone.com/events/comox/community/music/the-sarah-stevenson-trio-aegean/P36NYF",
+      "poster": "/blackbird/sarah-stevenson-trio-flyer.jpg",
+      "start": "2026-12-20T13:30:00-07:00",
+      "end": "2026-12-20T15:30:00-07:00"
+    }
+  ],
+  "past": [
+    {
+      "day": "10",
+      "month": "Dec",
+      "title": "Jazz Night: Swingin’ Christmas",
+      "venue": "The Mex Pub, Courtenay",
+      "meta": "Thursday, December 10, 2026",
+      "details": "https://www.facebook.com/events/1065221926539062/",
+      "poster": "/blackbird/swingin-christmas-2026-12-10-poster.jpg"
+    },
+    {
+      "day": "26",
+      "month": "Nov",
+      "title": "Jazz Jam",
+      "venue": "The Mex Pub, Courtenay",
+      "meta": "Thursday, November 26, 2026",
+      "details": "https://www.facebook.com/events/1490374866267275/",
+      "poster": "/blackbird/jazz-jam-2026-11-26-poster.jpg"
+    },
+    {
+      "day": "15",
+      "month": "Nov",
+      "title": "Matinee with The MAKH Quartet and Katie Campbell",
+      "venue": "40 Knots Winery, Comox",
+      "meta": "Sunday, November 15, 2026",
+      "details": "https://www.facebook.com/events/28325456410467145/",
+      "poster": "/blackbird/shows/2026-11-15-makh-quartet.jpg"
+    },
+    {
+      "day": "12",
+      "month": "Nov",
+      "title": "Jazz Night with The Sharp Seven",
+      "venue": "The Mex Pub, Courtenay",
+      "meta": "Thursday, November 12, 2026",
+      "details": "https://www.facebook.com/events/1714855223770243/",
+      "poster": "/blackbird/shows/2026-11-12-sharp-seven.jpg"
+    },
+    {
+      "day": "22",
+      "month": "Oct",
+      "title": "Jazz Jam",
+      "venue": "The Mex Pub, Courtenay",
+      "meta": "Thursday, October 22, 2026",
+      "details": "https://www.facebook.com/events/1106365731975151/",
+      "poster": "/blackbird/shows/2026-10-22-jazz-jam.jpg"
+    },
+    {
+      "day": "18",
+      "month": "Oct",
+      "title": "Matinee with The Valley Cats and Malakai",
+      "venue": "40 Knots Winery, Comox",
+      "meta": "Sunday, October 18, 2026",
+      "details": "https://www.facebook.com/events/1085395997786628/",
+      "poster": "/blackbird/shows/2026-10-18-valley-cats.jpg"
+    },
+    {
+      "day": "8",
+      "month": "Oct",
+      "title": "Jazz Night with Beau Stocker and Friends",
+      "venue": "The Mex Pub, Courtenay",
+      "meta": "Thursday, October 8, 2026",
+      "details": "https://www.facebook.com/events/2822356178145973/",
+      "poster": "/blackbird/shows/2026-10-08-beau-stocker-friends.jpg"
+    },
+    {
+      "day": "24",
+      "month": "Sep",
+      "title": "Jazz Jam",
+      "venue": "The Mex Pub, Courtenay",
+      "meta": "Thursday, September 24, 2026",
+      "details": "https://www.facebook.com/events/3495772673917613/",
+      "poster": "/blackbird/shows/2026-09-24-jazz-jam.jpg"
+    },
+    {
+      "day": "10",
+      "month": "Sep",
+      "title": "Jazz Night with Beau Stocker and Friends",
+      "venue": "The Mex Pub, Courtenay",
+      "meta": "Thursday, September 10, 2026",
+      "details": "https://www.facebook.com/events/1663303729133191/",
+      "poster": "/blackbird/shows/2026-09-10-beau-stocker-friends.jpg"
+    },
+    {
+      "day": "15",
+      "month": "Mar",
+      "title": "Jazz Session No. 6: Syncopated Sunday, Anderson Jazz Trio",
+      "venue": "40 Knots Winery, Comox",
+      "meta": "Sunday, March 15, 2026",
+      "details": "https://www.facebook.com/events/4288092601412757/",
+      "poster": "/blackbird/shows/2026-03-15-session-6-anderson-jazz-trio.jpg"
+    },
+    {
+      "day": "1",
+      "month": "Mar",
+      "title": "Jazz Session No. 5: Tribute to Cole Porter, Amy and Her Accomplices",
+      "venue": "40 Knots Winery, Comox",
+      "meta": "Sunday, March 1, 2026",
+      "details": "https://www.eventbrite.com/cc/winter-jazz-sessions-no1-6-4753763/",
+      "poster": "/blackbird/shows/2026-03-01-session-5-cole-porter.jpg"
+    },
+    {
+      "day": "15",
+      "month": "Feb",
+      "title": "Jazz Session No. 4: Sunday Swing, Melissa Thibeault, Rick Jamison and Drake Shoemaker",
+      "venue": "40 Knots Winery, Comox",
+      "meta": "Sunday, February 15, 2026",
+      "details": "https://www.eventbrite.com/cc/winter-jazz-sessions-no1-6-4753763/",
+      "poster": "/blackbird/shows/2026-02-15-session-4-sunday-swing.jpg"
+    },
+    {
+      "day": "10",
+      "month": "Jan",
+      "title": "Jazz Session No. 3: Take Five Below, The Sharp Seven",
+      "venue": "40 Knots Winery, Comox",
+      "meta": "Saturday, January 10, 2026"
+    },
+    {
+      "day": "6",
+      "month": "Dec",
+      "title": "Jazz Session No. 2: Afternoon Groove, The Drummond-Stocker Duo",
+      "venue": "40 Knots Winery, Comox",
+      "meta": "Saturday, December 6, 2025"
+    },
+    {
+      "day": "22",
+      "month": "Nov",
+      "title": "Jazz Session No. 1: Late Fall, Smooth Call, The Mel McCutcheon Quartet",
+      "venue": "Rivercity Players, Campbell River",
+      "meta": "Saturday, November 22, 2025, the very first Blackbird show"
+    }
+  ]
+}

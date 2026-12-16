@@ -5,6 +5,7 @@
 
 import Image from "next/image";
 import posthog from "posthog-js";
+import blackbirdShows from "@/content/blackbird/shows.json";
 import type { HomepageData } from "@/lib/tina-types";
 import Nav from "@/components/Nav";
 import footerStyles from "@/components/Footer.module.css";
@@ -18,11 +19,6 @@ import follow from "@/components/Subscribe.module.css";
 const FB = "https://www.facebook.com/BlackbirdProductionsvanisle";
 const ALBUMS = `${FB}/photos_albums`;
 
-const ADMITONE = "https://admitone.com/events/comox/community/music/the-sarah-stevenson-trio-aegean/P36NYF";
-const EVENTBRITE = "https://www.eventbrite.com/cc/winter-jazz-sessions-no1-6-4753763/";
-const MEX = "The Mex Pub, Courtenay";
-const KNOTS = "40 Knots Winery, Comox";
-const fbEvent = (id: string) => `https://www.facebook.com/events/${id}/`;
 const INSTAGRAM = "https://www.instagram.com/productionsbyblackbird/";
 const EMAIL = "productionsbyblackbird@gmail.com";
 const PHONE = "(236) 508-2897";
@@ -97,47 +93,9 @@ type Show = {
   poster?: string;
 };
 
-const UPCOMING: Show[] = [
-  {
-    day: "17",
-    month: "Dec",
-    title: "Jazz Jam",
-    venue: MEX,
-    meta: "Thursday, December 17, 6 to 8 pm · Host band: Kaylin Lagos, Kenton Willem and Ronin Hutton · Suggested donation $5 to $20",
-    details: fbEvent("1873481761247036"),
-    poster: "/blackbird/jazz-jam-2026-12-17-poster.jpg",
-  },
-  {
-    day: "20",
-    month: "Dec",
-    title: "The Sarah Stevenson Trio, Christmas Matinee",
-    venue: KNOTS,
-    meta: "Sunday, December 20, 1:30 pm, doors 12:30 pm",
-    details: fbEvent("1733905401011973"),
-    tickets: ADMITONE,
-    poster: "/blackbird/sarah-stevenson-trio-flyer.jpg",
-  },
-];
-
-const P = "/blackbird/shows/";
-
-const PAST: Show[] = [
-  { day: "10", month: "Dec", title: "Jazz Night: Swingin’ Christmas", venue: MEX, meta: "Thursday, December 10, 2026", details: fbEvent("1065221926539062"), poster: "/blackbird/swingin-christmas-2026-12-10-poster.jpg" },
-  { day: "26", month: "Nov", title: "Jazz Jam", venue: MEX, meta: "Thursday, November 26, 2026", details: fbEvent("1490374866267275"), poster: "/blackbird/jazz-jam-2026-11-26-poster.jpg" },
-  { day: "15", month: "Nov", title: "Matinee with The MAKH Quartet and Katie Campbell", venue: KNOTS, meta: "Sunday, November 15, 2026", details: fbEvent("28325456410467145"), poster: `${P}2026-11-15-makh-quartet.jpg` },
-  { day: "12", month: "Nov", title: "Jazz Night with The Sharp Seven", venue: MEX, meta: "Thursday, November 12, 2026", details: fbEvent("1714855223770243"), poster: `${P}2026-11-12-sharp-seven.jpg` },
-  { day: "22", month: "Oct", title: "Jazz Jam", venue: MEX, meta: "Thursday, October 22, 2026", details: fbEvent("1106365731975151"), poster: `${P}2026-10-22-jazz-jam.jpg` },
-  { day: "18", month: "Oct", title: "Matinee with The Valley Cats and Malakai", venue: KNOTS, meta: "Sunday, October 18, 2026", details: fbEvent("1085395997786628"), poster: `${P}2026-10-18-valley-cats.jpg` },
-  { day: "8", month: "Oct", title: "Jazz Night with Beau Stocker and Friends", venue: MEX, meta: "Thursday, October 8, 2026", details: fbEvent("2822356178145973"), poster: `${P}2026-10-08-beau-stocker-friends.jpg` },
-  { day: "24", month: "Sep", title: "Jazz Jam", venue: MEX, meta: "Thursday, September 24, 2026", details: fbEvent("3495772673917613"), poster: `${P}2026-09-24-jazz-jam.jpg` },
-  { day: "10", month: "Sep", title: "Jazz Night with Beau Stocker and Friends", venue: MEX, meta: "Thursday, September 10, 2026", details: fbEvent("1663303729133191"), poster: `${P}2026-09-10-beau-stocker-friends.jpg` },
-  { day: "15", month: "Mar", title: "Jazz Session No. 6: Syncopated Sunday, Anderson Jazz Trio", venue: KNOTS, meta: "Sunday, March 15, 2026", details: fbEvent("4288092601412757"), poster: `${P}2026-03-15-session-6-anderson-jazz-trio.jpg` },
-  { day: "1", month: "Mar", title: "Jazz Session No. 5: Tribute to Cole Porter, Amy and Her Accomplices", venue: KNOTS, meta: "Sunday, March 1, 2026", details: EVENTBRITE, poster: `${P}2026-03-01-session-5-cole-porter.jpg` },
-  { day: "15", month: "Feb", title: "Jazz Session No. 4: Sunday Swing, Melissa Thibeault, Rick Jamison and Drake Shoemaker", venue: KNOTS, meta: "Sunday, February 15, 2026", details: EVENTBRITE, poster: `${P}2026-02-15-session-4-sunday-swing.jpg` },
-  { day: "10", month: "Jan", title: "Jazz Session No. 3: Take Five Below, The Sharp Seven", venue: KNOTS, meta: "Saturday, January 10, 2026" },
-  { day: "6", month: "Dec", title: "Jazz Session No. 2: Afternoon Groove, The Drummond-Stocker Duo", venue: KNOTS, meta: "Saturday, December 6, 2025" },
-  { day: "22", month: "Nov", title: "Jazz Session No. 1: Late Fall, Smooth Call, The Mel McCutcheon Quartet", venue: "Rivercity Players, Campbell River", meta: "Saturday, November 22, 2025, the very first Blackbird show" },
-];
+// Kept as data, not code, so the daily show check can update it.
+const UPCOMING: Show[] = blackbirdShows.upcoming;
+const PAST: Show[] = blackbirdShows.past;
 
 function ShowRow({ ev, showList }: { ev: Show; showList: "upcoming" | "past" }) {
   return (

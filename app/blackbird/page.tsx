@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import blackbirdShows from "@/content/blackbird/shows.json";
 import homeData from "@/content/homepage/home.json";
 import type { HomepageData } from "@/lib/tina-types";
 import { BLACKBIRD, SITE_URL, jsonLd } from "@/lib/site";
@@ -37,13 +38,17 @@ const place = (name: string, street: string, city: string) => ({
   address: { "@type": "PostalAddress", streetAddress: street, addressLocality: city, addressRegion: "BC", addressCountry: "CA" },
 });
 
-const MEX = place("The Mex Pub", "1001 Ryan Road", "Courtenay");
+// Street addresses for the venues Blackbird uses; others fall back to the name.
+const VENUES: Record<string, object> = {
+  "The Mex Pub, Courtenay": place("The Mex Pub", "1001 Ryan Road", "Courtenay"),
+  "40 Knots Winery, Comox": place("40 Knots Winery", "2400 Anderton Road", "Comox"),
+};
 
-const event = (name: string, startDate: string, endDate: string, location: object, url: string, offers?: object) => ({
+const event = (name: string, startDate: string, endDate: string | undefined, location: object, url: string, offers?: object) => ({
   "@type": "MusicEvent",
   name,
   startDate,
-  endDate,
+  ...(endDate ? { endDate } : {}),
   eventStatus: "https://schema.org/EventScheduled",
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
   location,
@@ -51,6 +56,9 @@ const event = (name: string, startDate: string, endDate: string, location: objec
   url,
   ...(offers ? { offers } : {}),
 });
+
+// Typed here so a list with no ticket links (or no shows) still compiles.
+type UpcomingShow = { title: string; venue: string; start: string; end?: string; details?: string; tickets?: string };
 
 const blackbirdJsonLd = {
   "@context": "https://schema.org",
@@ -67,24 +75,15 @@ const blackbirdJsonLd = {
       areaServed: ["Campbell River, BC", "Comox, BC", "Courtenay, BC", "Vancouver Island"],
       sameAs: [BLACKBIRD.facebook, BLACKBIRD.instagram],
     },
-    event(
-      "Jazz Jam",
-      "2026-12-17T18:00:00-07:00",
-      "2026-12-17T20:00:00-07:00",
-      MEX,
-      "https://www.facebook.com/events/1873481761247036/",
-    ),
-    event(
-      "The Sarah Stevenson Trio, Christmas Matinee",
-      "2026-12-20T13:30:00-07:00",
-      "2026-12-20T15:30:00-07:00",
-      place("40 Knots Winery", "2400 Anderton Road", "Comox"),
-      "https://www.facebook.com/events/1733905401011973/",
-      {
-        "@type": "Offer",
-        url: "https://admitone.com/events/comox/community/music/the-sarah-stevenson-trio-aegean/P36NYF",
-        availability: "https://schema.org/InStock",
-      },
+    ...(blackbirdShows.upcoming as UpcomingShow[]).map((show) =>
+      event(
+        show.title,
+        show.start,
+        show.end,
+        VENUES[show.venue] ?? { "@type": "Place", name: show.venue },
+        show.details ?? `${SITE_URL}/blackbird#shows`,
+        show.tickets ? { "@type": "Offer", url: show.tickets, availability: "https://schema.org/InStock" } : undefined,
+      ),
     ),
   ],
 };
