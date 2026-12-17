@@ -23,8 +23,8 @@ export default function ReviewPage() {
   const shows = reviewShows(home.shows.upcoming as ShowLike[], home.shows.past as ShowLike[]);
   return (
     <main className={styles.page}>
-      <Link href="/" className={styles.back}>
-        ← Mel McCutcheon
+      <Link href="/#reviews" className={styles.back}>
+        ← Back to reviews
       </Link>
       <h1 className={styles.title}>
         Share your
