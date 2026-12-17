@@ -17,7 +17,7 @@ export default function PrivacyPage() {
         ← Back to the site
       </Link>
       <h1 className={styles.title}>Privacy</h1>
-      <p className={styles.updated}>Last updated December 6, 2026</p>
+      <p className={styles.updated}>Last updated December 17, 2026</p>
 
       <h2>Site analytics</h2>
       <p>
@@ -48,6 +48,12 @@ export default function PrivacyPage() {
         If you order a CD, the details you enter (name, email, phone, mailing address and notes) are emailed to Mel
         so she can arrange payment and delivery. They aren&apos;t added to the mailing list or used for anything
         else.
+      </p>
+
+      <h2>Reviews</h2>
+      <p>
+        If you send a review, your name, the show you saw and your words are emailed to Mel. If she publishes it, they
+        appear publicly on this site. To have a published review changed or removed, email the address below.
       </p>
 
       <h2>Questions</h2>

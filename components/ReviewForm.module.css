@@ -1,0 +1,100 @@
+.form {
+  position: relative;
+  display: grid;
+  gap: 1.4rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.45rem;
+  color: var(--color-text);
+}
+
+.input {
+  width: 100%;
+  padding: 0.85rem 0.95rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--color-text);
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-text-faint);
+  border-radius: 0;
+  resize: vertical;
+}
+
+.input:focus-visible,
+.consent input:focus-visible,
+.button:focus-visible {
+  outline: 2px solid var(--color-brass-bright);
+  outline-offset: 2px;
+}
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.consent input {
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-top: 0.15rem;
+  accent-color: var(--color-brass);
+}
+
+.button {
+  justify-self: start;
+  padding: 1rem 2rem;
+  font-family: var(--font-caps);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-bg);
+  background: var(--color-brass);
+  border: 1px solid var(--color-brass);
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--color-brass-bright);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.error {
+  color: #e08a6d;
+}
+
+.note {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.thanks {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-brass-bright);
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+@media (max-width: 600px) {
+  .button {
+    width: 100%;
+  }
+}

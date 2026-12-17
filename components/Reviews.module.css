@@ -85,6 +85,10 @@
 }
 
 .more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem 2rem;
   margin-top: 0.6rem;
 }
 
@@ -94,6 +98,18 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-brass-bright);
+}
+
+.more .share {
+  padding: 1rem 1.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-bg);
+  background: var(--color-brass);
+}
+
+.more .share:hover {
+  background: var(--color-brass-bright);
 }
 
 @media (max-width: 800px) {

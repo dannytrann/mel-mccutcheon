@@ -1,0 +1,26 @@
+.page {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+}
+
+.back {
+  font-family: var(--font-caps);
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.back:hover {
+  color: var(--color-brass-bright);
+}
+
+.title {
+  margin: 2rem 0 1.8rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.8rem, 11vw, 4.2rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}

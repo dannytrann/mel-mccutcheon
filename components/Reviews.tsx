@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { tinaField } from "tinacms/dist/react";
 import type { HomepageData } from "@/lib/tina-types";
 import styles from "./Reviews.module.css";
@@ -58,8 +59,11 @@ export default function Reviews({ data }: { data: HomepageData }) {
           </div>
         ) : null}
 
-        {reviews.linkHref && reviews.linkLabel ? (
-          <p className={styles.more}>
+        <div className={styles.more}>
+          <Link href="/review" className={styles.share}>
+            Share your experience
+          </Link>
+          {reviews.linkHref && reviews.linkLabel ? (
             <a
               href={reviews.linkHref}
               target="_blank"
@@ -68,8 +72,8 @@ export default function Reviews({ data }: { data: HomepageData }) {
             >
               {reviews.linkLabel} →
             </a>
-          </p>
-        ) : null}
+          ) : null}
+        </div>
       </div>
     </section>
   );
