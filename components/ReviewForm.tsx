@@ -89,14 +89,14 @@ export default function ReviewForm({ shows }: { shows: { label: string; value: s
 
       <label className={styles.consent}>
         <input type="checkbox" name="consent" required />
-        <span>Mel can show my review and name publicly.</span>
+        <span>I agree that my review and name can be shown publicly.</span>
       </label>
 
       {/* Honeypot, hidden from people and screen readers. */}
       <input name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className={styles.honeypot} />
 
       <button type="submit" className={styles.button} disabled={status === "sending"}>
-        {status === "sending" ? "Sending…" : "Send to Mel"}
+        {status === "sending" ? "Submitting…" : "Submit review"}
       </button>
 
       {status === "error" ? (

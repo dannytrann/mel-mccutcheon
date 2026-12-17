@@ -42,7 +42,7 @@ export async function POST(request: Request) {
   if (quote.length > MAX_QUOTE) return fail(`Please keep your review under ${MAX_QUOTE} characters.`);
   if (!name) return fail("Please enter your name.");
   if (name.length > MAX_NAME || context.length > MAX_CONTEXT) return fail("Please shorten the name or show.");
-  if (body.consent !== true) return fail("Please tick the box so Mel can share your review.");
+  if (body.consent !== true) return fail("Please tick the box to agree that your review can be shown publicly.");
 
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   if (limited(ip)) return fail("Too many attempts. Try again in a few minutes.", 429);
